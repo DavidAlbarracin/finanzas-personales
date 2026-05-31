@@ -1,0 +1,105 @@
+datasource db {
+  provider = "sqlite"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Account {
+  id           String        @id @default(uuid())
+  name         String
+  type         String        // CASH, BANK, CREDIT_CARD, INVESTMENT
+  balance      Float
+  currency     String        // e.g. COP, USD, EUR
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  transactions         Transaction[] @relation("AccountTransactions")
+  transferTransactions Transaction[] @relation("TransferTargetTransactions")
+  recurringTransactions RecurringTransaction[]
+}
+
+model Category {
+  id        String   @id @default(uuid())
+  name      String
+  nameEn    String?  // English translation
+  type      String   // INCOME, EXPENSE
+  color     String   // CSS or Tailwind color
+  icon      String   // Lucide icon name
+  createdAt DateTime @default(now())
+
+  transactions          Transaction[]
+  budgets               Budget[]
+  recurringTransactions RecurringTransaction[]
+}
+
+model Transaction {
+  id              String   @id @default(uuid())
+  description     String
+  amount          Float
+  type            String   // INCOME, EXPENSE, TRANSFER
+  date            DateTime
+  currency        String   // original currency of the transaction
+  exchangeRate    Float    @default(1.0) // rate to convert to primary currency (e.g. amount * exchangeRate = baseAmount)
+  createdAt       DateTime @default(now())
+
+  // Relations
+  accountId       String
+  account         Account  @relation("AccountTransactions", fields: [accountId], references: [id], onDelete: Cascade)
+  
+  targetAccountId String?  // Only for TRANSFER type
+  targetAccount   Account? @relation("TransferTargetTransactions", fields: [targetAccountId], references: [id], onDelete: Cascade)
+  
+  categoryId      String?  // Null for TRANSFER
+  category        Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+}
+
+model Budget {
+  id          String   @id @default(uuid())
+  limitAmount Float
+  month       Int      // 1-12
+  year        Int
+  createdAt   DateTime @default(now())
+
+  // Relations
+  categoryId  String
+  category    Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@unique([categoryId, month, year])
+}
+
+model CDT {
+  id            String   @id @default(uuid())
+  name          String
+  bank          String
+  principal     Float    // Monto inicial invertido
+  rate          Float    // Tasa Efectiva Anual (E.A. %)
+  termDays      Int      // Plazo en días (ej. 90, 180, 360)
+  startDate     DateTime
+  endDate       DateTime
+  taxRate       Float    @default(4.0) // Retención en la fuente sobre intereses (%)
+  interestGross Float    // Interés bruto calculado
+  interestNet   Float    // Interés neto (restando retención)
+  status        String   // ACTIVE, MATURED
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model RecurringTransaction {
+  id          String   @id @default(uuid())
+  description String
+  amount      Float
+  type        String   // INCOME, EXPENSE
+  frequency   String   // DAILY, WEEKLY, MONTHLY, YEARLY
+  nextDueDate DateTime
+  currency    String
+  createdAt   DateTime @default(now())
+
+  // Relations
+  categoryId  String?
+  category    Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  
+  accountId   String
+  account     Account  @relation(fields: [accountId], references: [id], onDelete: Cascade)
+}
