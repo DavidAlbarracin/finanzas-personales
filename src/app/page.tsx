@@ -1,10 +1,13 @@
 'use client';
 
 import React, { useState } from 'react';
+import Image from 'next/image';
 import { useApp } from '@/context/AppContext';
 import { 
   BarChart3, 
   ArrowLeftRight, 
+  ArrowDownLeft,
+  ArrowUpRight,
   PiggyBank, 
   Percent, 
   Clock, 
@@ -29,10 +32,13 @@ export default function Home() {
   const { language, setLanguage, theme, setTheme, t } = useApp();
   const [activeTab, setActiveTab] = useState<string>('dashboard');
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
+  const [logoError, setLogoError] = useState(false);
 
   const navigationItems = [
     { id: 'dashboard', name: t.navDashboard, icon: <BarChart3 className="w-5 h-5" /> },
-    { id: 'transactions', name: t.navTransactions, icon: <ArrowLeftRight className="w-5 h-5" /> },
+    { id: 'incomes', name: t.navIncomes, icon: <ArrowDownLeft className="w-5 h-5 text-emerald-500" /> },
+    { id: 'expenses', name: t.navExpenses, icon: <ArrowUpRight className="w-5 h-5 text-rose-500" /> },
+    { id: 'transfers', name: t.navTransfers, icon: <ArrowLeftRight className="w-5 h-5 text-blue-500" /> },
     { id: 'budgets', name: t.navBudgets, icon: <PiggyBank className="w-5 h-5" /> },
     { id: 'cdts', name: t.navCDTs, icon: <Percent className="w-5 h-5" /> },
     { id: 'recurring', name: t.navRecurring, icon: <Clock className="w-5 h-5" /> },
@@ -43,8 +49,12 @@ export default function Home() {
     switch (activeTab) {
       case 'dashboard':
         return <DashboardView onNavigate={(tab) => setActiveTab(tab)} />;
-      case 'transactions':
-        return <TransactionsView />;
+      case 'incomes':
+        return <TransactionsView mode="INCOME" />;
+      case 'expenses':
+        return <TransactionsView mode="EXPENSE" />;
+      case 'transfers':
+        return <TransactionsView mode="TRANSFER" />;
       case 'budgets':
         return <BudgetsView />;
       case 'cdts':
@@ -63,16 +73,29 @@ export default function Home() {
       
       {/* 1. SIDEBAR DE ESCRITORIO (Visible en md en adelante) */}
       <aside className="hidden md:flex md:flex-col md:w-64 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex-shrink-0">
-        {/* Cabecera del logo */}
-        <div className="h-16 flex items-center gap-2.5 px-6 border-b border-slate-200 dark:border-slate-800">
-          <div className="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center shadow-lg shadow-blue-500/20">
-            <TrendingUp className="w-5 h-5 text-white" />
-          </div>
+        {/* Sección de Perfil Premium (Desktop) */}
+        <div className="p-6 border-b border-slate-200 dark:border-slate-800 bg-slate-50/30 dark:bg-slate-900/10 flex flex-col items-center text-center gap-3">
+          {!logoError ? (
+            <Image 
+              src="/DavidAlbarracin.png" 
+              alt="David Albarracin" 
+              width={256}
+              height={256}
+              unoptimized
+              className="w-28 h-28 rounded-full object-cover border-2 border-blue-500 shadow-lg shadow-blue-500/15 hover:scale-105 transition-transform duration-300"
+              priority
+              onError={() => setLogoError(true)}
+            />
+          ) : (
+            <div className="w-16 h-16 rounded-2xl bg-blue-600 flex items-center justify-center shadow-lg shadow-blue-500/20">
+              <TrendingUp className="w-8 h-8 text-white" />
+            </div>
+          )}
           <div>
-            <h1 className="font-extrabold text-sm tracking-tight text-slate-900 dark:text-white leading-none">
-              {t.appName}
-            </h1>
-            <span className="text-[10px] text-slate-400 dark:text-slate-500 font-bold block mt-0.5 uppercase tracking-wide">
+            <h2 className="font-extrabold text-base text-slate-900 dark:text-white leading-tight">
+              David Albarracin
+            </h2>
+            <span className="text-[10px] text-blue-600 dark:text-blue-400 font-bold block mt-1.5 uppercase tracking-widest leading-none">
               {t.es ? 'Finanzas Personales' : 'Personal Finance'}
             </span>
           </div>
@@ -138,19 +161,38 @@ export default function Home() {
 
           {/* Menú lateral */}
           <aside className="relative flex flex-col w-64 max-w-xs bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 animate-slide-up h-full">
-            <div className="h-16 flex items-center justify-between px-6 border-b border-slate-200 dark:border-slate-800">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center">
-                  <TrendingUp className="w-4 h-4 text-white" />
-                </div>
-                <h1 className="font-extrabold text-sm text-slate-900 dark:text-white">{t.appName}</h1>
-              </div>
+            {/* Cabecera con Perfil y Botón Cerrar (Móvil) */}
+            <div className="p-6 border-b border-slate-200 dark:border-slate-800 bg-slate-50/30 dark:bg-slate-900/10 flex flex-col items-center text-center gap-3 relative">
               <button 
                 onClick={() => setIsMobileSidebarOpen(false)}
-                className="p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-150"
+                className="absolute top-4 right-4 p-1 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
+
+              {!logoError ? (
+                <Image 
+                  src="/DavidAlbarracin.png" 
+                  alt="David Albarracin" 
+                  width={256}
+                  height={256}
+                  unoptimized
+                  className="w-24 h-24 rounded-full object-cover border-2 border-blue-500 shadow-md shadow-blue-500/10"
+                  onError={() => setLogoError(true)}
+                />
+              ) : (
+                <div className="w-14 h-14 rounded-2xl bg-blue-600 flex items-center justify-center shadow-lg shadow-blue-500/20">
+                  <TrendingUp className="w-6 h-6 text-white" />
+                </div>
+              )}
+              <div>
+                <h2 className="font-extrabold text-sm text-slate-900 dark:text-white leading-tight">
+                  David Albarracin
+                </h2>
+                <span className="text-[9px] text-blue-600 dark:text-blue-400 font-bold block mt-1 uppercase tracking-widest leading-none">
+                  {t.es ? 'Finanzas Personales' : 'Personal Finance'}
+                </span>
+              </div>
             </div>
 
             <nav className="flex-1 px-4 py-6 space-y-1.5 overflow-y-auto">
@@ -203,13 +245,30 @@ export default function Home() {
         
         {/* Cabecera Móvil (Oculta en md+) */}
         <header className="h-16 md:hidden border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between px-6 flex-shrink-0">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center">
-              <TrendingUp className="w-4.5 h-4.5 text-white" />
+          <div className="flex items-center gap-2.5">
+            {!logoError ? (
+              <Image 
+                src="/DavidAlbarracin.png" 
+                alt="David Albarracin" 
+                width={128}
+                height={128}
+                unoptimized
+                className="w-14 h-14 rounded-full object-cover border border-blue-500/40 shadow-sm"
+                onError={() => setLogoError(true)}
+              />
+            ) : (
+              <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center">
+                <TrendingUp className="w-4.5 h-4.5 text-white" />
+              </div>
+            )}
+            <div>
+              <h1 className="font-extrabold text-xs text-slate-900 dark:text-white leading-none">
+                David Albarracin
+              </h1>
+              <span className="text-[9px] text-slate-400 dark:text-slate-500 font-bold block mt-0.5 uppercase tracking-wider leading-none">
+                {t.es ? 'Mis Finanzas' : 'My Finances'}
+              </span>
             </div>
-            <h1 className="font-extrabold text-sm text-slate-900 dark:text-white leading-none">
-              {t.appName}
-            </h1>
           </div>
           
           <button

@@ -453,7 +453,7 @@ export default function DashboardView({ onNavigate }: { onNavigate: (tab: string
           <div className="flex justify-between items-center mb-4">
             <h3 className="text-base font-semibold text-slate-900 dark:text-white">{t.dbRecentTrans}</h3>
             <button 
-              onClick={() => onNavigate('transactions')}
+              onClick={() => onNavigate('expenses')}
               className="text-xs text-blue-500 hover:text-blue-400 font-medium transition-colors"
             >
               {t.es ? 'Ver todas' : 'View all'}

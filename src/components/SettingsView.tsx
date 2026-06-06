@@ -252,8 +252,8 @@ export default function SettingsView() {
         <p className="text-slate-500 dark:text-slate-400 text-sm mt-0.5">{t.stSubtitle}</p>
       </div>
 
-      {/* Grid: Preferencias de Sistema, Cuentas, Categorías y DB */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      {/* Grid: Preferencias de Sistema, Cuentas y DB */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         
         {/* COLUMNA 1: Preferencias y Base de Datos */}
         <div className="space-y-6">
@@ -474,142 +474,6 @@ export default function SettingsView() {
                     <button
                       type="button"
                       onClick={() => handleDeleteAccount(acc.id)}
-                      className="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition-all flex-shrink-0"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
-
-        {/* COLUMNA 3: Registrar Categorías */}
-        <div className="glass-panel p-5 rounded-2xl flex flex-col justify-between">
-          <form onSubmit={handleCreateCategory} className="space-y-4">
-            <h3 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-1.5 border-b border-slate-100 dark:border-slate-800 pb-3">
-              <Tag className="w-4.5 h-4.5 text-blue-500" />
-              {t.es ? 'Crear Categoría' : 'Create Category'}
-            </h3>
-
-            {/* Nombre (Español) */}
-            <div className="space-y-1">
-              <label className="text-xxs font-bold text-slate-400 uppercase tracking-wider">Nombre (Español)</label>
-              <input
-                type="text"
-                required
-                placeholder="Ej. Suscripciones"
-                value={catName}
-                onChange={(e) => setCatName(e.target.value)}
-                className="w-full text-sm px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-950 dark:text-white focus:outline-none focus:ring-1 focus:ring-blue-500"
-              />
-            </div>
-
-            {/* Nombre (Inglés) */}
-            <div className="space-y-1">
-              <label className="text-xxs font-bold text-slate-400 uppercase tracking-wider">Name (English)</label>
-              <input
-                type="text"
-                required
-                placeholder="e.g. Subscriptions"
-                value={catNameEn}
-                onChange={(e) => setCatNameEn(e.target.value)}
-                className="w-full text-sm px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-950 dark:text-white focus:outline-none focus:ring-1 focus:ring-blue-500"
-              />
-            </div>
-
-            {/* Tipo de movimiento */}
-            <div className="space-y-1">
-              <label className="text-xxs font-bold text-slate-400 uppercase tracking-wider">{t.trType}</label>
-              <select
-                value={catType}
-                onChange={(e) => setCatType(e.target.value as any)}
-                className="w-full text-sm px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-blue-500"
-              >
-                <option value="EXPENSE">{t.trExpense}</option>
-                <option value="INCOME">{t.trIncome}</option>
-              </select>
-            </div>
-
-            {/* Color y Ícono */}
-            <div className="grid grid-cols-2 gap-2">
-              <div className="space-y-1">
-                <label className="text-xxs font-bold text-slate-400 uppercase tracking-wider">{t.es ? 'Color Visual' : 'Visual Color'}</label>
-                <select
-                  value={catColor}
-                  onChange={(e) => setCatColor(e.target.value)}
-                  className="w-full text-sm px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-750 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-blue-500"
-                >
-                  <option value="indigo">Indigo / Morado</option>
-                  <option value="blue">Blue / Azul</option>
-                  <option value="emerald">Emerald / Verde</option>
-                  <option value="rose">Rose / Rojo</option>
-                  <option value="amber">Amber / Naranja</option>
-                  <option value="yellow">Yellow / Amarillo</option>
-                  <option value="purple">Purple / Púrpura</option>
-                  <option value="teal">Teal / Turquesa</option>
-                  <option value="sky">Sky / Celeste</option>
-                </select>
-              </div>
-
-              <div className="space-y-1">
-                <label className="text-xxs font-bold text-slate-400 uppercase tracking-wider">{t.es ? 'Ícono SVG' : 'SVG Icon'}</label>
-                <select
-                  value={catIcon}
-                  onChange={(e) => setCatIcon(e.target.value)}
-                  className="w-full text-sm px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-750 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-blue-500"
-                >
-                  <option value="Wallet">Wallet / Cartera</option>
-                  <option value="Briefcase">Briefcase / Maletín</option>
-                  <option value="TrendingUp">TrendingUp / Gráfico</option>
-                  <option value="Percent">Percent / Porcentaje</option>
-                  <option value="ShoppingBag">ShoppingBag / Compra</option>
-                  <option value="Home">Home / Casa</option>
-                  <option value="Lightbulb">Lightbulb / Foco</option>
-                  <option value="Car">Car / Auto</option>
-                  <option value="Tv">Tv / Entretenimiento</option>
-                  <option value="Heart">Heart / Corazón</option>
-                </select>
-              </div>
-            </div>
-
-            <button
-              type="submit"
-              disabled={catSubmitting}
-              className="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md transition-all flex items-center justify-center gap-1.5"
-            >
-              <Plus className="w-4 h-4" />
-              {t.es ? 'Crear Categoría' : 'Create Category'}
-            </button>
-          </form>
-
-          {/* Éxito Categoría */}
-          {catSuccess && (
-            <div className="mt-3 p-3 rounded-xl border border-emerald-500/20 bg-emerald-500/10 text-emerald-500 text-xs font-semibold flex items-center gap-1.5 animate-fade-in">
-              <Check className="w-4 h-4" />
-              {t.es ? 'Categoría creada con éxito' : 'Category created successfully'}
-            </div>
-          )}
-
-          {/* Listado para eliminar categorías */}
-          {categories.length > 0 && (
-            <div className="mt-6 border-t border-slate-100 dark:border-slate-800/60 pt-4 space-y-2.5">
-              <h4 className="text-xxs font-extrabold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-2">
-                {t.es ? 'Categorías Existentes' : 'Existing Categories'}
-              </h4>
-              <div className="max-h-52 overflow-y-auto space-y-1.5 pr-1">
-                {categories.map(cat => (
-                  <div key={cat.id} className="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-slate-900/30 border border-slate-100/60 dark:border-slate-800/40 text-xs">
-                    <div className="flex items-center gap-2 truncate">
-                      <span className="w-2.5 h-2.5 rounded-full flex-shrink-0 animate-pulse" style={{ backgroundColor: `var(--color-${cat.color}-500)` }} />
-                      <span className="font-semibold text-slate-950 dark:text-white truncate">
-                        {language === 'es' ? cat.name : (cat.nameEn || cat.name)}
-                      </span>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => handleDeleteCategory(cat.id)}
                       className="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition-all flex-shrink-0"
                     >
                       <Trash2 className="w-3.5 h-3.5" />

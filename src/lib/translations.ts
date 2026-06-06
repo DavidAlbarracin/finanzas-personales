@@ -7,7 +7,9 @@ export const translations = {
     tagline: 'Control financiero de alto rendimiento',
     // Navigation
     navDashboard: 'Dashboard',
-    navTransactions: 'Transacciones',
+    navIncomes: 'Ingresos',
+    navExpenses: 'Gastos',
+    navTransfers: 'Transacciones',
     navBudgets: 'Presupuestos',
     navCDTs: 'Mis CDTs',
     navRecurring: 'Recurrentes',
@@ -124,7 +126,9 @@ export const translations = {
     tagline: 'High-performance financial tracking',
     // Navigation
     navDashboard: 'Dashboard',
-    navTransactions: 'Transactions',
+    navIncomes: 'Income',
+    navExpenses: 'Expenses',
+    navTransfers: 'Transfers',
     navBudgets: 'Budgets',
     navCDTs: 'My CDTs',
     navRecurring: 'Recurring',
