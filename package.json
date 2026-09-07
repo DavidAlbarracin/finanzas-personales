@@ -1,7 +1,8 @@
 {
   "name": "finanzas-personales",
   "version": "0.1.0",
-  "private": true,
+  "description": "Plataforma financiera local-first para gestión patrimonial, presupuestos dinámicos y análisis de rendimientos de inversiones en CDTs (tasas E.A. y retención) con Next.js, Prisma, SQLite y Docker.",
+  "license": "MIT",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

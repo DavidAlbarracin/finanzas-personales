@@ -1,0 +1,40 @@
+name: Calidad e Integración Continua
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-lint:
+    name: Lint & Build (Next.js + Prisma)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Generar cliente de Prisma
+        run: npx prisma generate
+
+      - name: Ejecutar análisis estático (Lint)
+        run: npm run lint
+        continue-on-error: true
+
+      - name: Compilar aplicación (Next.js Build)
+        run: npm run build
+        env:
+          DATABASE_URL: "file:./prisma/dev.db"
+          NEXT_TELEMETRY_DISABLED: 1
